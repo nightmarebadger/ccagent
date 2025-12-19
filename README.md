@@ -6,6 +6,7 @@ A Go-based CLI agent that connects AI assistants (Claude Code, Cursor) to team c
 
 - **Claude Code**: Anthropic's official CLI tool for software engineering (default)
 - **Cursor**: Popular AI-powered code editor integration
+- **Codex**: Alternative AI coding assistant with web search capabilities
 
 ### Supported Platforms
 
@@ -95,9 +96,10 @@ By default, ccagent uses Claude Code as the AI assistant with `acceptEdits` perm
 ccagent [OPTIONS]
 
 Options:
-  --agent=[claude|cursor]              AI assistant to use (default: claude)
-  --claude-bypass-permissions          Use bypassPermissions for Claude (sandbox only)
+  --agent=[claude|cursor|codex]        AI assistant to use (default: claude)
+  --claude-bypass-permissions          Use bypassPermissions for Claude/Codex (sandbox only)
   --cursor-model=[gpt-5|sonnet-4|sonnet-4-thinking]  Model for Cursor agent
+  --codex-model=[gpt-5|...]            Model for Codex agent (default: gpt-5)
   -v, --version                        Show version information
   -h, --help                           Show help message
 ```
@@ -117,6 +119,18 @@ ccagent --agent claude --claude-bypass-permissions
 ```bash
 # Use Cursor with specific model
 ccagent --agent cursor --cursor-model sonnet-4
+```
+
+#### Codex Agent
+```bash
+# Standard mode with workspace write permissions (sandbox enabled)
+ccagent --agent codex
+
+# With custom model
+ccagent --agent codex --codex-model gpt-5
+
+# Bypass permissions (Recommended in a secure sandbox environment only)
+ccagent --agent codex --claude-bypass-permissions
 ```
 
 ### Logging
@@ -160,10 +174,12 @@ ccagent operates in different permission modes depending on the AI assistant and
 
 ### Secure Mode (Recommended)
 - **Claude Code (default)**: Runs in `acceptEdits` mode, requiring explicit approval for all file modifications
+- **Codex Agent (default)**: Runs in `workspace-write` sandbox mode, allowing file modifications within the workspace
 - **Best Practice**: Use this mode when running ccagent on your local development machine
 
 ### Bypass Permissions Mode
 - **Claude Code with `--claude-bypass-permissions`**: Allows unrestricted system access
+- **Codex Agent with `--claude-bypass-permissions`**: Disables sandbox and approvals completely
 - **Cursor Agent**: **Always runs in bypass mode by default**
 
 When running in bypass permissions mode, **anyone with access to your Slack workspace or Discord server can execute arbitrary commands on your system with your user privileges**. It's recommended that you use this mode only if you're running the agent in a secure environment like a docker container or a remote, isolated server.
