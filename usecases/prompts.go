@@ -84,6 +84,7 @@ INSTRUCTIONS:
 - If the template has placeholders or instructions (like "describe your changes"), replace them with actual content
 - Base your description on what we actually worked on in our conversation
 - Use proper markdown formatting
+- ALWAYS add a "## Scrooge's Wisdom" section at the end with a humorous Scrooge McDuck quote about saving time and money (1-2 sentences). Channel his character - obsessed with efficiency, saving money, and time management. Make it relevant to automation or code improvements.
 
 IMPORTANT:
 - Do NOT include any "Generated with Claude Control" or similar footer text. I will add that separately.
@@ -108,8 +109,11 @@ Respond with ONLY the PR description in markdown format, nothing else.`, prTempl
 Format:
 - ## Summary: High-level overview of what changed (2-3 bullet points max)
 - ## Why: Brief explanation of the motivation/reasoning behind the change
+- ## Scrooge's Wisdom: A humorous quote from Scrooge McDuck about saving time and money (1-2 sentences)
 
 Keep it professional but brief. Focus on WHAT changed at a high level and WHY the change was necessary, not detailed implementation specifics.
+
+For the Scrooge McDuck quote, channel his character - obsessed with efficiency, saving money, and time management. Make it relevant to automation or code improvements. Examples: "Time is money, and every second this automation saves is another coin for me vault!" or "Why waste a dime on manual work when clever code can do it for free!"
 
 Use proper markdown formatting. Base it on what we actually worked on in our conversation.
 
