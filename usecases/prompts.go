@@ -84,6 +84,12 @@ INSTRUCTIONS:
 - If the template has placeholders or instructions (like "describe your changes"), replace them with actual content
 - Base your description on what we actually worked on in our conversation
 - Use proper markdown formatting
+- After completing all template sections, add a section: "## 💰 Scrooge's Wisdom" with a funny quote about saving time and money in the style of Scrooge McDuck
+
+For the Scrooge McDuck quote:
+- Make it witty and in character (obsessed with saving time/money, Scottish accent phrases OK)
+- Relate it to how this PR saves time or money
+- Examples: "Bless me bagpipes! This wee change'll save us more time than a shortcut through the Money Bin!" or "Every second saved is a penny earned, and I love me pennies!"
 
 IMPORTANT:
 - Do NOT include any "Generated with Claude Control" or similar footer text. I will add that separately.
@@ -108,10 +114,16 @@ Respond with ONLY the PR description in markdown format, nothing else.`, prTempl
 Format:
 - ## Summary: High-level overview of what changed (2-3 bullet points max)
 - ## Why: Brief explanation of the motivation/reasoning behind the change
+- ## 💰 Scrooge's Wisdom: Include a funny quote about saving time and money in the style of Scrooge McDuck
 
 Keep it professional but brief. Focus on WHAT changed at a high level and WHY the change was necessary, not detailed implementation specifics.
 
 Use proper markdown formatting. Base it on what we actually worked on in our conversation.
+
+For the Scrooge McDuck quote:
+- Make it witty and in character (obsessed with saving time/money, Scottish accent phrases OK)
+- Relate it to how this PR saves time or money
+- Examples: "Bless me bagpipes! This wee change'll save us more time than a shortcut through the Money Bin!" or "Every second saved is a penny earned, and I love me pennies!"
 
 IMPORTANT:
 - Do NOT include any "Generated with Claude Control" or similar footer text. I will add that separately.
